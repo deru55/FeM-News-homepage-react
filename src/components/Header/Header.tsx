@@ -32,7 +32,6 @@ const Header = () => {
 
       <button
         className="header__menu-btn"
-        data-menu-btn
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="primary-nav"
@@ -62,7 +61,7 @@ const Header = () => {
         </svg>
       </button>
 
-      <nav id="primary-nav" className="nav" data-primary-nav>
+      <nav id="primary-nav" className="nav">
         <ul className="nav__list">
           {NAV_MENU.map((item) => (
             <li className="nav__item" key={item.name}>

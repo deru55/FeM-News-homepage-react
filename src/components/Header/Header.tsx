@@ -1,5 +1,7 @@
 import logo from "../../assets/images/logo.svg";
 
+import "./header.css";
+
 const NAV_MENU = [
   {
     url: "#",

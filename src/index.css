@@ -189,3 +189,14 @@ body {
   display: grid;
   place-content: center;
 }
+body:has(.header__menu-btn[aria-expanded="true"]) {
+  overflow: hidden;
+}
+body:has(.header__menu-btn[aria-expanded="true"])::before {
+  content: "";
+  background-color: rgba(0, 0, 26, 0.5);
+
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+}

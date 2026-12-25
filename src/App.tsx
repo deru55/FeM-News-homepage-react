@@ -125,7 +125,9 @@ function App() {
         <section className="top-articles">
           <ol className="top-articles__list">
             {TOP_ARTICLES.map((item) => (
-              <Article key={item.title} {...item} />
+              <li className="top-articles__item" key={item.title}>
+                <Article {...item} />
+              </li>
             ))}
           </ol>
         </section>

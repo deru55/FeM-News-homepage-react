@@ -1,3 +1,5 @@
+import "./article.css";
+
 type ArticleProps = {
   variant?: "new";
   image?: string;

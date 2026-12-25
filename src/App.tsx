@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import Header from "./components/Header/Header";
 import Article from "./components/Article/Article";
+import useMediaQuery from "./hooks/useMediaQuery";
 
 import heroImageMobile from "./assets/images/image-web-3-mobile.jpg";
 import heroImageDesktop from "./assets/images/image-web-3-desktop.jpg";
@@ -52,11 +53,47 @@ const TOP_ARTICLES = [
 ];
 
 function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const isDesktop = useMediaQuery("(min-width: 64rem)");
+
+  const toggleMenuRef = useRef(null);
+  const primaryNavRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutsideNav = (e) => {
+      const clickedOnMenuBtn = toggleMenuRef.current.contains(e.target);
+      const clickedInsideNav = primaryNavRef.current.contains(e.target);
+
+      if (!clickedOnMenuBtn && !clickedInsideNav) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("click", handleClickOutsideNav);
+
+    return () => document.removeEventListener("click", handleClickOutsideNav);
+  }, []);
+
+  const handleToggleMenu = () => {
+    setIsMenuOpen((prev) => !prev);
+  };
+
+  if (isDesktop && isMenuOpen) {
+    setIsMenuOpen(false);
+  }
+
   return (
     <>
-      <Header />
+      <Header
+        isMenuOpen={isMenuOpen}
+        isDesktop={isDesktop}
+        handleToggleMenu={handleToggleMenu}
+        buttonRef={toggleMenuRef}
+        navRef={primaryNavRef}
+      />
 
-      <main className="main">
+      <main className="main" inert={isMenuOpen}>
         <section className="hero">
           <picture className="hero__media">
             <source media="(min-width: 768px)" srcSet={heroImageDesktop} />

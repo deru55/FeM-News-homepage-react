@@ -25,13 +25,19 @@ const NAV_MENU = [
   },
 ];
 
+type HeaderProps = {
+  isMenuOpen: boolean;
+  handleToggleMenu: React.MouseEventHandler<HTMLButtonElement>;
+  buttonRef: React.RefObject<HTMLButtonElement | null>;
+  navRef: React.RefObject<HTMLElement | null>;
+};
+
 const Header = ({
   isMenuOpen,
-  isDesktop,
   handleToggleMenu,
   buttonRef,
   navRef,
-}) => {
+}: HeaderProps) => {
   return (
     <header className="header">
       <a href="#" className="header__logo" inert={isMenuOpen}>

@@ -57,13 +57,14 @@ function App() {
 
   const isDesktop = useMediaQuery("(min-width: 64rem)");
 
-  const toggleMenuRef = useRef(null);
-  const primaryNavRef = useRef(null);
+  const toggleMenuRef = useRef<HTMLButtonElement>(null);
+  const primaryNavRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const handleClickOutsideNav = (e) => {
-      const clickedOnMenuBtn = toggleMenuRef.current.contains(e.target);
-      const clickedInsideNav = primaryNavRef.current.contains(e.target);
+    const handleClickOutsideNav = (e: MouseEvent) => {
+      const target = e.target as Node;
+      const clickedOnMenuBtn = toggleMenuRef.current?.contains(target);
+      const clickedInsideNav = primaryNavRef.current?.contains(target);
 
       if (!clickedOnMenuBtn && !clickedInsideNav) {
         setIsMenuOpen(false);
@@ -75,7 +76,7 @@ function App() {
     return () => document.removeEventListener("click", handleClickOutsideNav);
   }, []);
 
-  const handleToggleMenu = () => {
+  const handleToggleMenu = (): void => {
     setIsMenuOpen((prev) => !prev);
   };
 
@@ -87,7 +88,6 @@ function App() {
     <>
       <Header
         isMenuOpen={isMenuOpen}
-        isDesktop={isDesktop}
         handleToggleMenu={handleToggleMenu}
         buttonRef={toggleMenuRef}
         navRef={primaryNavRef}
